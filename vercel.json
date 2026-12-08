@@ -1,15 +1,27 @@
 ﻿{
-  "version": 2,
+  "": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "frontend": {
-      "root": "frontend",
-      "framework": "vite",
-      "routePrefix": "/"
-    },
     "backend": {
       "root": "backend",
-      "entrypoint": "main.py",
-      "routePrefix": "/api"
+      "framework": "fastapi"
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(products|reviews|model-results|analyse|docs|openapi.json)(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
 }
