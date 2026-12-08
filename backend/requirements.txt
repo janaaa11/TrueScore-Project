@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn
+lightgbm
+joblib
+firebase-admin
+pydantic
