@@ -8,7 +8,7 @@ import type { TrueScoreResults } from '../data/resultsData';
 
 const BASE: string =
   ((import.meta as unknown as { env?: Record<string, string | undefined> }).env
-    ?.VITE_API_URL ?? `http://${window.location.hostname}:8000`).replace(/\/$/, '');
+    ?.VITE_API_URL ?? (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? 'http://127.0.0.1:8000' : '') : '')).replace(/\/$/, '');
 
 export const ENDPOINTS = {
   products: '/products', // GET -> Product[]
@@ -81,4 +81,5 @@ export async function analyseReview(text: string): Promise<LiveAnalyseResponse> 
   if (!res.ok) throw new Error(`/analyse returned ${res.status}`);
   return (await res.json()) as LiveAnalyseResponse;
 }
+
 
